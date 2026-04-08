@@ -1,3 +1,5 @@
+import { calculateDiscount } from "../utils/discountCalculator.js";
+
 export class Product {
     id: number;
     title: string;
@@ -44,7 +46,7 @@ export class Product {
     }
 
     getPriceWithDiscount() {
-
+       
     }
 
 }
