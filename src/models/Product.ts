@@ -4,7 +4,7 @@ export class Product {
     id: number;
     title: string;
     description: string;
-   // category: string;
+    category: string;
     price: number;
     discountPercentage: number;
     rating: number;
@@ -18,6 +18,7 @@ export class Product {
     // shippingInformation: string;
     // availabilityStatus: string;
     reviews: reviews[];
+    taxPercentage:number = 4.75;
     // returnPolicy: string;
     // minimumOrderQuantity: number;
     // meta: meta;
@@ -33,6 +34,9 @@ export class Product {
         this.discountPercentage = data.discountPercentage;
         this.price = data.price;
         this.description = data.description;
+        this.category = data.category;
+        if(this.category && this.category == "groceries")
+            this.taxPercentage = 3;
     }
     
     displayDetails() {
@@ -50,6 +54,7 @@ export class Product {
     }
 
 }
+
 
 
 // type dimension = {
