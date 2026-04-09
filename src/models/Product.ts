@@ -34,6 +34,18 @@ export class Product {
 
         console.log("==============Product Details=============");
         console.log(` Name: ${this.title}\n Decription: ${this.description}\n Category: ${this.category}\n Price: $${this.price}\n rating : ${this.rating}\n sku: ${this.sku}\n Discount: ${this.discountPercentage}% \t${calculateDiscount(this.price, this.discountPercentage)}\n Net Price: ${this.getPriceWithDiscount()}\n Tax: ${calculateTax(this)} Final Price: ${finalPrice}`);
+    
+                    //Output looks like below,
+            //==============Product Details=============
+            //  Name: Essence Mascara Lash Princess
+            //  Decription: The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula.
+            //  Category: beauty
+            //  Price: $9.99
+            //  rating : 2.56
+            //  sku: BEA-ESS-ESS-001
+            //  Discount: 10.48%       $1.05
+            //  Net Price: 8.94
+            //  Tax: $0.47 Final Price: 9.41
     }
 
     getPriceWithDiscount() {
