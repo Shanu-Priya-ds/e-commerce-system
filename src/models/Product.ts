@@ -1,29 +1,18 @@
 import { calculateDiscount } from "../utils/discountCalculator.js";
+import { calculateTax } from "../utils/taxCalculator.js";
 
 export class Product {
-    id: number;
-    title: string;
-    description: string;
-    category: string;
-    price: number;
-    discountPercentage: number;
-    rating: number;
-    //stock: number;
-   // tags: string[];
-   // brand: string;
-    sku: string;
-    // weight: number;
-    // dimensions: dimension[];
-    // warrantyInformation: string;
-    // shippingInformation: string;
-    // availabilityStatus: string;
-    reviews: reviews[];
-    taxPercentage:number = 4.75;
-    // returnPolicy: string;
-    // minimumOrderQuantity: number;
-    // meta: meta;
-    // thumbnail: string;
-    // images: string[];
+    private id: number;
+    private title: string;
+    private description: string;
+    private category: string;
+    private price: number;
+    private discountPercentage: number;
+    private rating: number;
+    private sku: string;
+    
+    private reviews: reviews[];
+
 
     constructor(data: Product) {
         this.title = data.title;
@@ -35,33 +24,31 @@ export class Product {
         this.price = data.price;
         this.description = data.description;
         this.category = data.category;
-        if(this.category && this.category == "groceries")
-            this.taxPercentage = 3;
     }
     
-    displayDetails() {
-        console.log(`==============Product Details=============\n
-                        Name: ${this.title}\n
-                        Decription: ${this.description}\n
-                        Price: ${this.price}\n
-                        rating : ${this.rating}\n
-                        sku: ${this.sku}
-                    `);
+    public displayDetails() {
+        const priceWithDiscount = this.getPriceWithDiscount();
+        const taxString = calculateTax(this)
+        const tax= Number(taxString.replace("$",""));
+        const finalPrice = priceWithDiscount + tax;
+
+        console.log("==============Product Details=============");
+        console.log(` Name: ${this.title}\n Decription: ${this.description}\n Category: ${this.category}\n Price: $${this.price}\n rating : ${this.rating}\n sku: ${this.sku}\n Discount: ${this.discountPercentage}% \t${calculateDiscount(this.price, this.discountPercentage)}\n Net Price: ${this.getPriceWithDiscount()}\n Tax: ${calculateTax(this)} Final Price: ${finalPrice}`);
     }
 
     getPriceWithDiscount() {
-       
+       let discountString:string = calculateDiscount(this.price, this.discountPercentage);
+       return this.price - Number(discountString.replace("$",""));
     }
 
+    getPrice():number{
+        return this.price;
+    }
+
+    getCategory():string{
+        return this.category;
+    }
 }
-
-
-
-// type dimension = {
-//     width: number;
-//     height: number;
-//     dept: number;
-// }
 
 type reviews = {
     rating: number;
@@ -71,9 +58,3 @@ type reviews = {
     reviewerEmail: string;
 }
 
-// type meta = {
-//     createdAt: string;
-//     updatedAt: string;
-//     barcode: string;
-//     qrCode: string;
-// }

@@ -4,7 +4,7 @@ import type { Product } from "../models/Product.js";
 // .then(res => res.json())
 // .then(console.log);
 
-async function fetchProduct(params:number): Promise<Product> {
+export async function fetchProduct(): Promise<Product> {
     try{
       const response = await fetch(`https://dummyjson.com/products/1`);
         const data = await response.json();
